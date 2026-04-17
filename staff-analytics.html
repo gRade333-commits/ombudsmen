@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналитика — OMBUDS.KZ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: { 800: '#0f2440', 900: '#0a1628' }, green: { 500: '#1B8F6A' }, blue: { 500: '#2563A0' } }, fontFamily: { sans: ['DM Sans', 'sans-serif'], heading: ['Plus Jakarta Sans', 'sans-serif'] } } }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+<div class="flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="w-60 bg-navy-900 text-white flex flex-col flex-shrink-0 hidden md:flex">
+        <div class="p-5 border-b border-white/10"><a href="index.html" class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-gradient-to-br from-green-500 to-blue-500 flex items-center justify-center font-heading font-800 text-sm">O</div><span class="font-heading font-700 tracking-tight">OMBUDS<span class="text-green-500">.</span>KZ</span></a></div>
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+            <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg text-sm font-500 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>Дашборд</a>
+            <a href="staff-appeals.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg text-sm font-500 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>Обращения</a>
+            <a href="staff-clients.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg text-sm font-500 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Клиенты</a>
+            <a href="staff-documents.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg text-sm font-500 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>Документы</a>
+            <a href="staff-appointments.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg text-sm font-500 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Приёмы</a>
+            <a href="staff-analytics.html" class="flex items-center gap-3 px-3 py-2.5 bg-white/10 rounded-lg text-sm font-500"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>Аналитика</a>
+            <a href="staff-kpi.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg text-sm font-500 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>KPI</a>
+        </nav>
+        <div class="p-4 border-t border-white/10"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs font-700">ЕА</div><div class="text-xs"><div class="font-500">Ермекова А.С.</div><div class="text-gray-400">Специалист · Алматы</div></div></div></div>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden">
+        <header class="bg-white border-b border-gray-200 h-16 flex items-center px-6 flex-shrink-0">
+            <div class="flex-1"></div>
+            <div class="flex items-center gap-4">
+                <a href="staff-notifications.html" class="relative text-gray-400 hover:text-gray-600 transition"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg><span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">4</span></a>
+                <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs font-700">ЕА</div>
+                <a href="login.html" class="text-sm text-gray-400 hover:text-red-500 transition">Выйти</a>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-6 lg:p-8">
+            <div class="flex items-center justify-between mb-6">
+                <h1 class="font-heading font-700 text-2xl text-navy-900">Аналитика</h1>
+                <select class="px-3 py-2 border border-gray-300 rounded-md text-sm bg-white"><option>Все регионы</option><option>Алматы</option><option>Астана</option><option>Караганда</option><option>Шымкент</option></select>
+            </div>
+
+            <!-- Metrics -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white rounded-xl border border-gray-200 p-4"><div class="text-xs text-gray-500 mb-1">Всего обращений</div><div class="text-2xl font-700 text-navy-900">3,241</div><div class="text-xs text-green-600 mt-1">↑ 12% к прошлому месяцу</div></div>
+                <div class="bg-white rounded-xl border border-gray-200 p-4"><div class="text-xs text-gray-500 mb-1">Рассмотрено</div><div class="text-2xl font-700 text-green-600">2,847</div><div class="text-xs text-gray-500 mt-1">87.8% от общего</div></div>
+                <div class="bg-white rounded-xl border border-gray-200 p-4"><div class="text-xs text-gray-500 mb-1">Ср. время (дн.)</div><div class="text-2xl font-700 text-blue-500">8.3</div><div class="text-xs text-green-600 mt-1">↓ на 2.1 дня</div></div>
+                <div class="bg-white rounded-xl border border-gray-200 p-4"><div class="text-xs text-gray-500 mb-1">Просрочено</div><div class="text-2xl font-700 text-red-600">34</div><div class="text-xs text-red-600 mt-1">1.05% от общего</div></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6 mb-6">
+                <!-- Bar chart -->
+                <div class="bg-white rounded-xl border border-gray-200 p-5">
+                    <h3 class="font-600 text-navy-900 mb-4">Обращения по месяцам</h3>
+                    <div class="flex items-end gap-3 h-40">
+                        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-500 rounded-t" style="height:45%"></div><span class="text-xs text-gray-400">Янв</span></div>
+                        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-500 rounded-t" style="height:60%"></div><span class="text-xs text-gray-400">Фев</span></div>
+                        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-500 rounded-t" style="height:80%"></div><span class="text-xs text-gray-400">Мар</span></div>
+                        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-400 rounded-t" style="height:55%"></div><span class="text-xs text-gray-400">Апр</span></div>
+                        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-400 rounded-t" style="height:70%"></div><span class="text-xs text-gray-400">Май</span></div>
+                        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-400 rounded-t" style="height:65%"></div><span class="text-xs text-gray-400">Июн</span></div>
+                        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-400 rounded-t" style="height:50%"></div><span class="text-xs text-gray-400">Июл</span></div>
+                        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-400 rounded-t" style="height:75%"></div><span class="text-xs text-gray-400">Авг</span></div>
+                        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-400 rounded-t" style="height:85%"></div><span class="text-xs text-gray-400">Сен</span></div>
+                        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-400 rounded-t" style="height:90%"></div><span class="text-xs text-gray-400">Окт</span></div>
+                        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-400 rounded-t" style="height:78%"></div><span class="text-xs text-gray-400">Ноя</span></div>
+                        <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-green-500 rounded-t" style="height:100%"></div><span class="text-xs text-gray-400">Дек</span></div>
+                    </div>
+                </div>
+
+                <!-- Pie chart -->
+                <div class="bg-white rounded-xl border border-gray-200 p-5">
+                    <h3 class="font-600 text-navy-900 mb-4">По категориям</h3>
+                    <div class="flex items-center gap-6">
+                        <div class="w-32 h-32 rounded-full flex-shrink-0" style="background: conic-gradient(#1B8F6A 0% 35%, #2563A0 35% 55%, #D97706 55% 72%, #DC2626 72% 85%, #6B7280 85% 100%)"></div>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-green-500"></span>Трудовые — 35%</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-blue-500"></span>Социальные — 20%</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-amber-500"></span>Жилищные — 17%</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-red-500"></span>Права осуждённых — 13%</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-gray-400"></span>Прочие — 15%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employee KPI table -->
+            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                <div class="px-5 py-4 border-b border-gray-200"><h3 class="font-600 text-navy-900">KPI сотрудников</h3></div>
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-gray-50 border-b border-gray-200">
+                        <tr><th class="px-4 py-3 font-600 text-gray-500">Сотрудник</th><th class="px-4 py-3 font-600 text-gray-500">Обращений</th><th class="px-4 py-3 font-600 text-gray-500">Рассмотрено</th><th class="px-4 py-3 font-600 text-gray-500">Ср. время</th><th class="px-4 py-3 font-600 text-gray-500">Просрочено</th><th class="px-4 py-3 font-600 text-gray-500">Оценка</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-700">ЕА</div><span class="font-500 text-navy-900">Ермекова А.С.</span></div></td>
+                            <td class="px-4 py-3">124</td><td class="px-4 py-3 text-green-600">118</td><td class="px-4 py-3">6.2 дн.</td><td class="px-4 py-3 text-red-600">2</td><td class="px-4 py-3"><span class="text-amber-500">★★★★★</span></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-full bg-green-500 text-white flex items-center justify-center text-xs font-700">БТ</div><span class="font-500 text-navy-900">Бекенов Т.Р.</span></div></td>
+                            <td class="px-4 py-3">98</td><td class="px-4 py-3 text-green-600">91</td><td class="px-4 py-3">7.8 дн.</td><td class="px-4 py-3 text-red-600">5</td><td class="px-4 py-3"><span class="text-amber-500">★★★★</span><span class="text-gray-300">★</span></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-full bg-purple-500 text-white flex items-center justify-center text-xs font-700">ЖН</div><span class="font-500 text-navy-900">Жумагалиева Н.К.</span></div></td>
+                            <td class="px-4 py-3">87</td><td class="px-4 py-3 text-green-600">85</td><td class="px-4 py-3">5.4 дн.</td><td class="px-4 py-3 text-red-600">0</td><td class="px-4 py-3"><span class="text-amber-500">★★★★★</span></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center text-xs font-700">КД</div><span class="font-500 text-navy-900">Каримов Д.М.</span></div></td>
+                            <td class="px-4 py-3">76</td><td class="px-4 py-3 text-green-600">68</td><td class="px-4 py-3">9.1 дн.</td><td class="px-4 py-3 text-red-600">8</td><td class="px-4 py-3"><span class="text-amber-500">★★★</span><span class="text-gray-300">★★</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

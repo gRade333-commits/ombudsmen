@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обращения — Руководитель — OMBUDS.KZ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>[x-cloak]{display:none!important}</style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: { 800: '#0f2440', 900: '#0a1628' }, green: { 500: '#1B8F6A' }, blue: { 500: '#2563A0' } }, fontFamily: { sans: ['DM Sans', 'sans-serif'], heading: ['Plus Jakarta Sans', 'sans-serif'] } } }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+<div class="flex h-screen overflow-hidden" x-data="{ assignModal: false, selectedTicket: '' }">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-navy-900 text-white flex flex-col flex-shrink-0 hidden md:flex">
+        <div class="p-5 border-b border-white/10"><a href="index.html" class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-gradient-to-br from-green-500 to-blue-500 flex items-center justify-center font-heading font-800 text-sm">O</div><span class="font-heading font-700 tracking-tight">OMBUDS<span class="text-green-500">.</span>KZ</span></a></div>
+        <div class="px-4 pt-4 pb-2"><span class="text-[10px] uppercase tracking-wider text-gray-500 font-600">Управление</span></div>
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+            <a href="head-dashboard.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg text-sm font-500 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>Дашборд</a>
+            <a href="head-approvals.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg text-sm font-500 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Согласования<span class="ml-auto bg-amber-500 text-white text-xs px-2 py-0.5 rounded-full">3</span></a>
+            <a href="head-regions.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg text-sm font-500 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Регионы</a>
+            <a href="head-staff-kpi.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg text-sm font-500 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>KPI сотрудников</a>
+            <div class="pt-3 pb-1"><span class="text-[10px] uppercase tracking-wider text-gray-500 font-600 px-3">Работа</span></div>
+            <a href="head-appeals.html" class="flex items-center gap-3 px-3 py-2.5 bg-white/10 rounded-lg text-sm font-500"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>Обращения</a>
+            <a href="head-analytics.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg text-sm font-500 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>Аналитика</a>
+            <a href="head-notifications.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-300 hover:bg-white/5 rounded-lg text-sm font-500 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>Уведомления<span class="ml-auto bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">5</span></a>
+        </nav>
+        <div class="p-4 border-t border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-white text-xs font-700">РМ</div>
+                <div class="text-xs"><div class="font-600">Рахимов М.Б.</div><div class="text-gray-400">Руководитель</div></div>
+                <a href="login.html" class="ml-auto text-gray-500 hover:text-red-400 transition" title="Выйти"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg></a>
+            </div>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden">
+        <header class="bg-white border-b border-gray-200 h-16 flex items-center px-6 flex-shrink-0">
+            <div>
+                <h1 class="font-heading font-700 text-lg text-navy-900">Реестр обращений</h1>
+                <p class="text-xs text-gray-400">Все обращения по 17 регионам Казахстана</p>
+            </div>
+            <div class="flex-1"></div>
+            <div class="flex items-center gap-3">
+                <input type="text" placeholder="Поиск по талону, ФИО..." class="w-64 px-3.5 py-1.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-green-500/20 focus:border-green-500 outline-none transition bg-gray-50">
+                <button class="bg-green-500 hover:bg-green-600 text-white px-4 py-1.5 rounded-lg text-sm font-600 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    Экспорт
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-6 lg:p-8 space-y-6">
+
+            <!-- Сводка -->
+            <div class="grid grid-cols-2 lg:grid-cols-6 gap-3">
+                <div class="bg-white rounded-xl border border-gray-200 p-4 text-center"><div class="text-2xl font-800 text-navy-900">12,847</div><div class="text-xs text-gray-500 mt-1">Всего</div></div>
+                <div class="bg-blue-50 rounded-xl border border-blue-100 p-4 text-center"><div class="text-2xl font-800 text-blue-600">423</div><div class="text-xs text-blue-600 mt-1">Новые</div></div>
+                <div class="bg-amber-50 rounded-xl border border-amber-100 p-4 text-center"><div class="text-2xl font-800 text-amber-600">1,221</div><div class="text-xs text-amber-600 mt-1">На рассмотрении</div></div>
+                <div class="bg-cyan-50 rounded-xl border border-cyan-100 p-4 text-center"><div class="text-2xl font-800 text-cyan-600">312</div><div class="text-xs text-cyan-600 mt-1">Запрос инфо</div></div>
+                <div class="bg-red-50 rounded-xl border border-red-100 p-4 text-center"><div class="text-2xl font-800 text-red-600">156</div><div class="text-xs text-red-600 mt-1">Просрочено</div></div>
+                <div class="bg-green-50 rounded-xl border border-green-100 p-4 text-center"><div class="text-2xl font-800 text-green-600">10,735</div><div class="text-xs text-green-600 mt-1">Рассмотрено</div></div>
+            </div>
+
+            <!-- Фильтры -->
+            <div class="bg-white rounded-xl border border-gray-200 p-4 flex flex-wrap gap-3 items-end">
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">Статус</label>
+                    <select class="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white"><option>Все статусы</option><option>Новое</option><option>На рассмотрении</option><option>Запрос инфо</option><option>На согласовании</option><option>Просрочено</option><option>Рассмотрено</option></select>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">Категория</label>
+                    <select class="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white"><option>Все</option><option>Трудовые</option><option>Социальные</option><option>Жилищные</option><option>Права осуждённых</option><option>Образование</option></select>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">Регион</label>
+                    <select class="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white"><option>Все регионы</option><option>Алматы</option><option>Астана</option><option>Шымкент</option><option>Караганда</option><option>Актобе</option><option>Атырау</option><option>ВКО</option><option>ЗКО</option><option>СКО</option><option>Костанай</option><option>Павлодар</option><option>Мангистау</option><option>Кызылорда</option><option>Жамбыл</option><option>Туркестан</option><option>Акмолинская</option><option>Улытау</option></select>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">Приоритет</label>
+                    <select class="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white"><option>Все</option><option>Обычный</option><option>Срочный</option><option>Экстренный</option></select>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">Специалист</label>
+                    <select class="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white"><option>Все</option><option>Жумагалиева Н.К.</option><option>Ермекова А.С.</option><option>Токаева К.Н.</option><option>Мусин С.А.</option><option>Ахметова К.Р.</option><option>Без назначения</option></select>
+                </div>
+                <button class="text-sm text-gray-500 hover:text-red-500 transition underline">Сбросить</button>
+            </div>
+
+            <!-- Таблица -->
+            <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-gray-50 border-b border-gray-200">
+                            <tr>
+                                <th class="px-4 py-3 font-600 text-gray-500">Талон</th>
+                                <th class="px-4 py-3 font-600 text-gray-500">Тема</th>
+                                <th class="px-4 py-3 font-600 text-gray-500">Заявитель</th>
+                                <th class="px-4 py-3 font-600 text-gray-500">Регион</th>
+                                <th class="px-4 py-3 font-600 text-gray-500">Специалист</th>
+                                <th class="px-4 py-3 font-600 text-gray-500">Срок</th>
+                                <th class="px-4 py-3 font-600 text-gray-500">Приоритет</th>
+                                <th class="px-4 py-3 font-600 text-gray-500">Статус</th>
+                                <th class="px-4 py-3 font-600 text-gray-500 text-right">Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <!-- Просроченные — подсвечены -->
+                            <tr class="hover:bg-red-50/50 bg-red-50/30 transition cursor-pointer">
+                                <td class="px-4 py-3.5 font-500 text-navy-900">OMBUDS-SHY-2026-0215</td>
+                                <td class="px-4 py-3.5 text-gray-700">Задержка соц. выплат</td>
+                                <td class="px-4 py-3.5 text-gray-700">Абдулова Г.Н.</td>
+                                <td class="px-4 py-3.5 text-gray-500">Шымкент</td>
+                                <td class="px-4 py-3.5"><div class="flex items-center gap-1.5"><div class="w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center text-[10px] font-700">ОТ</div><span class="text-xs text-gray-600">Оразбаев Т.</span></div></td>
+                                <td class="px-4 py-3.5 text-red-600 font-600">18 дн! ⚠</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-red-100 text-red-600 rounded text-xs font-500">Срочный</span></td>
+                                <td class="px-4 py-3.5"><span class="px-2.5 py-1 bg-red-100 text-red-700 rounded-full text-xs font-600">Просрочено</span></td>
+                                <td class="px-4 py-3.5 text-right"><button @click.stop="selectedTicket='OMBUDS-SHY-2026-0215'; assignModal=true" class="text-blue-500 hover:text-blue-700 text-xs font-500 underline">Переназн.</button></td>
+                            </tr>
+                            <tr class="hover:bg-red-50/50 bg-red-50/30 transition cursor-pointer">
+                                <td class="px-4 py-3.5 font-500 text-navy-900">OMBUDS-TRK-2026-0512</td>
+                                <td class="px-4 py-3.5 text-gray-700">Нарушение прав ребёнка</td>
+                                <td class="px-4 py-3.5 text-gray-700">Сериков Б.А.</td>
+                                <td class="px-4 py-3.5 text-gray-500">Туркестан</td>
+                                <td class="px-4 py-3.5"><div class="flex items-center gap-1.5"><div class="w-6 h-6 rounded-full bg-pink-500 text-white flex items-center justify-center text-[10px] font-700">ДН</div><span class="text-xs text-gray-600">Досымова Н.</span></div></td>
+                                <td class="px-4 py-3.5 text-red-600 font-600">16 дн! ⚠</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-red-100 text-red-600 rounded text-xs font-500">Экстренный</span></td>
+                                <td class="px-4 py-3.5"><span class="px-2.5 py-1 bg-red-100 text-red-700 rounded-full text-xs font-600">Просрочено</span></td>
+                                <td class="px-4 py-3.5 text-right"><button @click.stop="selectedTicket='OMBUDS-TRK-2026-0512'; assignModal=true" class="text-blue-500 hover:text-blue-700 text-xs font-500 underline">Переназн.</button></td>
+                            </tr>
+                            <!-- Обычные -->
+                            <tr class="hover:bg-gray-50 transition cursor-pointer">
+                                <td class="px-4 py-3.5 font-500 text-navy-900">OMBUDS-ALA-2026-1542</td>
+                                <td class="px-4 py-3.5 text-gray-700">Незаконное увольнение (ст. 52 ТК РК)</td>
+                                <td class="px-4 py-3.5 text-gray-700">Касымов А.Б.</td>
+                                <td class="px-4 py-3.5 text-gray-500">Алматы</td>
+                                <td class="px-4 py-3.5"><div class="flex items-center gap-1.5"><div class="w-6 h-6 rounded-full bg-blue-500 text-white flex items-center justify-center text-[10px] font-700">ЕА</div><span class="text-xs text-gray-600">Ермекова А.</span></div></td>
+                                <td class="px-4 py-3.5 text-gray-700">3 дн.</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-red-100 text-red-600 rounded text-xs font-500">Высокий</span></td>
+                                <td class="px-4 py-3.5"><span class="px-2.5 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-600">На согласовании</span></td>
+                                <td class="px-4 py-3.5 text-right"><a href="head-approvals.html" class="text-green-500 hover:text-green-700 text-xs font-500 underline">Согласовать</a></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition cursor-pointer">
+                                <td class="px-4 py-3.5 font-500 text-navy-900">OMBUDS-AST-2026-0934</td>
+                                <td class="px-4 py-3.5 text-gray-700">Отказ в назначении инвалидности</td>
+                                <td class="px-4 py-3.5 text-gray-700">Мамедов И.Т.</td>
+                                <td class="px-4 py-3.5 text-gray-500">Астана</td>
+                                <td class="px-4 py-3.5"><div class="flex items-center gap-1.5"><div class="w-6 h-6 rounded-full bg-purple-500 text-white flex items-center justify-center text-[10px] font-700">ТК</div><span class="text-xs text-gray-600">Токаева К.</span></div></td>
+                                <td class="px-4 py-3.5 text-gray-700">7 дн.</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded text-xs font-500">Средний</span></td>
+                                <td class="px-4 py-3.5"><span class="px-2.5 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-600">На рассмотрении</span></td>
+                                <td class="px-4 py-3.5 text-right"></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition cursor-pointer">
+                                <td class="px-4 py-3.5 font-500 text-navy-900">OMBUDS-AKT-2026-0078</td>
+                                <td class="px-4 py-3.5 text-gray-700">Незаконное задержание</td>
+                                <td class="px-4 py-3.5 text-gray-700">Жумабеков А.А.</td>
+                                <td class="px-4 py-3.5 text-gray-500">Актобе</td>
+                                <td class="px-4 py-3.5"><div class="flex items-center gap-1.5"><div class="w-6 h-6 rounded-full bg-teal-500 text-white flex items-center justify-center text-[10px] font-700">АК</div><span class="text-xs text-gray-600">Ахметова К.</span></div></td>
+                                <td class="px-4 py-3.5 text-gray-700">5 дн.</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-red-100 text-red-600 rounded text-xs font-500">Экстренный</span></td>
+                                <td class="px-4 py-3.5"><span class="px-2.5 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-600">На рассмотрении</span></td>
+                                <td class="px-4 py-3.5 text-right"></td>
+                            </tr>
+                            <tr class="hover:bg-blue-50/50 transition cursor-pointer">
+                                <td class="px-4 py-3.5 font-500 text-navy-900">OMBUDS-KRG-2026-1201</td>
+                                <td class="px-4 py-3.5 text-gray-700">Отказ в жилье для сироты</td>
+                                <td class="px-4 py-3.5 text-gray-700">Нуржанова Д.К.</td>
+                                <td class="px-4 py-3.5 text-gray-500">Караганда</td>
+                                <td class="px-4 py-3.5"><div class="flex items-center gap-1.5"><div class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-700">МС</div><span class="text-xs text-gray-600">Мусин С.</span></div></td>
+                                <td class="px-4 py-3.5 text-gray-700">1 дн.</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs font-500">Обычный</span></td>
+                                <td class="px-4 py-3.5"><span class="px-2.5 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-600">Новое</span></td>
+                                <td class="px-4 py-3.5 text-right"></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition cursor-pointer">
+                                <td class="px-4 py-3.5 font-500 text-navy-900">OMBUDS-PAV-2026-0456</td>
+                                <td class="px-4 py-3.5 text-gray-700">Дискриминация в школе</td>
+                                <td class="px-4 py-3.5 text-gray-700">Темирова С.К.</td>
+                                <td class="px-4 py-3.5 text-gray-500">Павлодар</td>
+                                <td class="px-4 py-3.5"><div class="flex items-center gap-1.5"><div class="w-6 h-6 rounded-full bg-green-600 text-white flex items-center justify-center text-[10px] font-700">БТ</div><span class="text-xs text-gray-600">Бекенов Т.</span></div></td>
+                                <td class="px-4 py-3.5 text-gray-700">8 дн.</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-red-100 text-red-600 rounded text-xs font-500">Срочный</span></td>
+                                <td class="px-4 py-3.5"><span class="px-2.5 py-1 bg-cyan-100 text-cyan-700 rounded-full text-xs font-600">Запрос информации</span></td>
+                                <td class="px-4 py-3.5 text-right"></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition cursor-pointer">
+                                <td class="px-4 py-3.5 font-500 text-navy-900">OMBUDS-KOS-2026-0112</td>
+                                <td class="px-4 py-3.5 text-gray-700">Пенсионные права</td>
+                                <td class="px-4 py-3.5 text-gray-700">Искакова Л.М.</td>
+                                <td class="px-4 py-3.5 text-gray-500">Костанай</td>
+                                <td class="px-4 py-3.5"><div class="flex items-center gap-1.5"><div class="w-6 h-6 rounded-full bg-indigo-500 text-white flex items-center justify-center text-[10px] font-700">БА</div><span class="text-xs text-gray-600">Бекмуратов А.</span></div></td>
+                                <td class="px-4 py-3.5 text-green-600 font-500">Готово</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs font-500">Обычный</span></td>
+                                <td class="px-4 py-3.5"><span class="px-2.5 py-1 bg-green-100 text-green-700 rounded-full text-xs font-600">Рассмотрено</span></td>
+                                <td class="px-4 py-3.5 text-right"></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition cursor-pointer">
+                                <td class="px-4 py-3.5 font-500 text-navy-900">OMBUDS-ATR-2026-0389</td>
+                                <td class="px-4 py-3.5 text-gray-700">Экологические нарушения</td>
+                                <td class="px-4 py-3.5 text-gray-700">Муратов Р.К.</td>
+                                <td class="px-4 py-3.5 text-gray-500">Атырау</td>
+                                <td class="px-4 py-3.5"><div class="flex items-center gap-1.5"><div class="w-6 h-6 rounded-full bg-amber-600 text-white flex items-center justify-center text-[10px] font-700">КД</div><span class="text-xs text-gray-600">Каримов Д.</span></div></td>
+                                <td class="px-4 py-3.5 text-gray-700">10 дн.</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs font-500">Обычный</span></td>
+                                <td class="px-4 py-3.5"><span class="px-2.5 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-600">На рассмотрении</span></td>
+                                <td class="px-4 py-3.5 text-right"></td>
+                            </tr>
+                            <tr class="hover:bg-blue-50/50 transition cursor-pointer">
+                                <td class="px-4 py-3.5 font-500 text-navy-900">OMBUDS-VKO-2026-0678</td>
+                                <td class="px-4 py-3.5 text-gray-700">Невыплата алиментов</td>
+                                <td class="px-4 py-3.5 text-gray-700">Куанышева А.С.</td>
+                                <td class="px-4 py-3.5 text-gray-500">ВКО</td>
+                                <td class="px-4 py-3.5"><span class="text-xs text-gray-400 italic">Не назначен</span></td>
+                                <td class="px-4 py-3.5 text-gray-700">—</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs font-500">Обычный</span></td>
+                                <td class="px-4 py-3.5"><span class="px-2.5 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-600">Новое</span></td>
+                                <td class="px-4 py-3.5 text-right"><button @click.stop="selectedTicket='OMBUDS-VKO-2026-0678'; assignModal=true" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs font-600 transition">Назначить</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="px-4 py-3 border-t border-gray-200 flex items-center justify-between text-sm text-gray-500">
+                    <span>Показано 1-10 из 12,847</span>
+                    <div class="flex gap-1">
+                        <button class="px-3 py-1 border border-gray-300 rounded text-gray-400 cursor-not-allowed">←</button>
+                        <button class="px-3 py-1 bg-green-500 text-white rounded font-500">1</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 transition">2</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 transition">3</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 transition">...</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 transition">1285</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 transition">→</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Модальное: Назначить/Переназначить специалиста -->
+    <div x-show="assignModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40" @click.self="assignModal=false">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 mx-4" @click.stop>
+            <h3 class="font-heading font-700 text-navy-900 text-lg mb-1">Назначить специалиста</h3>
+            <p class="text-xs text-gray-500 mb-4">Обращение: <span class="font-600 text-navy-900" x-text="selectedTicket"></span></p>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">Регион</label>
+                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white"><option>Все</option><option>Алматы</option><option>Астана</option><option>Шымкент</option></select>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">Специалист</label>
+                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white">
+                        <option>— Выберите —</option>
+                        <option>Жумагалиева Н.К. (Астана · KPI 98%)</option>
+                        <option>Ермекова А.С. (Алматы · KPI 96%)</option>
+                        <option>Токаева К.Н. (Астана · KPI 95%)</option>
+                        <option>Мусин С.А. (Караганда · KPI 93%)</option>
+                        <option>Ахметова К.Р. (Актобе · KPI 92%)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">Комментарий</label>
+                    <textarea rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm resize-none" placeholder="Причина назначения/переназначения..."></textarea>
+                </div>
+            </div>
+            <div class="flex gap-3 mt-5">
+                <button @click="assignModal=false" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-2.5 rounded-lg text-sm font-600 transition">Назначить</button>
+                <button @click="assignModal=false" class="flex-1 border border-gray-300 text-gray-600 py-2.5 rounded-lg text-sm font-500 hover:bg-gray-50 transition">Отмена</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои обращения — OMBUDS.KZ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: { 800: '#0f2440', 900: '#0a1628' }, green: { 500: '#1B8F6A' }, blue: { 500: '#2563A0' } }, fontFamily: { sans: ['DM Sans', 'sans-serif'], heading: ['Plus Jakarta Sans', 'sans-serif'] } } }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+
+<!-- Header -->
+<header class="bg-white border-b border-gray-200 h-16 flex items-center px-6 sticky top-0 z-40">
+    <a href="index.html" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-green-500 to-blue-500 flex items-center justify-center font-heading font-800 text-white text-sm">O</div>
+        <span class="font-heading font-700 text-navy-900 tracking-tight hidden sm:inline">OMBUDS<span class="text-green-500">.</span>KZ</span>
+    </a>
+    <div class="ml-auto flex items-center gap-4">
+        <span class="text-sm text-gray-700 font-500 hidden sm:inline">Касымов Арман Б.</span>
+        <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white text-xs font-700">КА</div>
+        <a href="login.html" class="text-sm text-gray-400 hover:text-red-500 transition">Выйти</a>
+    </div>
+</header>
+
+<div class="flex">
+    <!-- Sidebar -->
+    <aside class="w-60 bg-white border-r border-gray-200 min-h-[calc(100vh-4rem)] p-4 hidden md:block">
+        <nav class="space-y-1">
+            <a href="citizen-appeals.html" class="flex items-center gap-3 px-3 py-2.5 bg-green-50 text-green-700 rounded-lg text-sm font-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Мои обращения
+            </a>
+            <a href="citizen-new-appeal.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 rounded-lg text-sm font-500 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                Подать обращение
+            </a>
+            <a href="citizen-appointment.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 rounded-lg text-sm font-500 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Записаться на приём
+            </a>
+            <a href="citizen-profile.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 rounded-lg text-sm font-500 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                Профиль
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Content -->
+    <main class="flex-1 p-6 lg:p-8 max-w-5xl">
+        <div class="flex items-center justify-between mb-6">
+            <h1 class="font-heading font-700 text-2xl text-navy-900">Мои обращения</h1>
+            <a href="citizen-new-appeal.html" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm font-600 transition">+ Подать обращение</a>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-gray-50 border-b border-gray-200">
+                        <tr>
+                            <th class="px-4 py-3 font-600 text-gray-500">Талон</th>
+                            <th class="px-4 py-3 font-600 text-gray-500">Тема</th>
+                            <th class="px-4 py-3 font-600 text-gray-500">Дата подачи</th>
+                            <th class="px-4 py-3 font-600 text-gray-500">Статус</th>
+                            <th class="px-4 py-3 font-600 text-gray-500">Оценка</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50 cursor-pointer transition" onclick="location.href='citizen-appeal-detail.html'">
+                            <td class="px-4 py-3.5 font-500 text-navy-900">OMBUDS-ALA-2026-001542</td>
+                            <td class="px-4 py-3.5 text-gray-700">Незаконное увольнение</td>
+                            <td class="px-4 py-3.5 text-gray-500">15.03.2026</td>
+                            <td class="px-4 py-3.5"><span class="px-2.5 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-600">Рассматривается</span></td>
+                            <td class="px-4 py-3.5 text-gray-400">—</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 cursor-pointer transition" onclick="location.href='citizen-appeal-detail.html'">
+                            <td class="px-4 py-3.5 font-500 text-navy-900">OMBUDS-ALA-2025-003201</td>
+                            <td class="px-4 py-3.5 text-gray-700">Задержка пенсии</td>
+                            <td class="px-4 py-3.5 text-gray-500">10.08.2025</td>
+                            <td class="px-4 py-3.5"><span class="px-2.5 py-1 bg-green-100 text-green-700 rounded-full text-xs font-600">Рассмотрено</span></td>
+                            <td class="px-4 py-3.5 text-amber-500">⭐ 4</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 cursor-pointer transition" onclick="location.href='citizen-appeal-detail.html'">
+                            <td class="px-4 py-3.5 font-500 text-navy-900">OMBUDS-ALA-2024-000891</td>
+                            <td class="px-4 py-3.5 text-gray-700">Отказ в медпомощи</td>
+                            <td class="px-4 py-3.5 text-gray-500">22.01.2024</td>
+                            <td class="px-4 py-3.5"><span class="px-2.5 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-600">Завершено</span></td>
+                            <td class="px-4 py-3.5 text-amber-500">⭐ 5</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

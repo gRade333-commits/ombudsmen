@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проверка статуса — OMBUDS.KZ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: { 800: '#0f2440', 900: '#0a1628' }, green: { 500: '#1B8F6A' }, blue: { 500: '#2563A0' } }, fontFamily: { sans: ['DM Sans', 'sans-serif'], heading: ['Plus Jakarta Sans', 'sans-serif'] } } }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased min-h-screen flex items-center justify-center p-4">
+
+<div class="w-full max-w-lg" x-data="{ show: false }">
+    <div class="text-center mb-8">
+        <a href="index.html" class="inline-flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-blue-500 flex items-center justify-center font-heading font-800 text-white text-xl">O</div>
+            <span class="font-heading font-700 text-xl text-navy-900 tracking-tight">OMBUDS<span class="text-green-500">.</span>KZ</span>
+        </a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <h1 class="font-heading font-700 text-xl text-navy-900 mb-2">Проверка статуса обращения</h1>
+        <p class="text-sm text-gray-500 mb-6">Введите номер талона для проверки текущего статуса</p>
+
+        <div class="flex gap-2 mb-6">
+            <input type="text" placeholder="OMBUDS-ALA-2026-001542" class="flex-1 px-3.5 py-2.5 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-green-500/20 focus:border-green-500 outline-none transition">
+            <button @click="show=true" class="px-6 py-2.5 bg-green-500 hover:bg-green-600 text-white rounded-md text-sm font-600 transition">Проверить</button>
+        </div>
+
+        <!-- Result -->
+        <div x-show="show" x-transition class="border border-gray-200 rounded-lg p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="font-heading font-700 text-navy-900">OMBUDS-ALA-2026-001542</span>
+                <span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-600">Рассматривается</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                    <span class="text-gray-500">Дата подачи</span>
+                    <div class="font-500 text-navy-900">15.03.2026</div>
+                </div>
+                <div>
+                    <span class="text-gray-500">Ожидаемый срок</span>
+                    <div class="font-500 text-navy-900">до 30.03.2026</div>
+                </div>
+                <div>
+                    <span class="text-gray-500">Категория</span>
+                    <div class="font-500 text-navy-900">Трудовые права</div>
+                </div>
+                <div>
+                    <span class="text-gray-500">Тема</span>
+                    <div class="font-500 text-navy-900">Незаконное увольнение</div>
+                </div>
+            </div>
+            <div class="pt-3 border-t border-gray-100">
+                <div class="text-xs text-gray-400">Последнее обновление: 18.03.2026 — Направлен запрос работодателю</div>
+            </div>
+        </div>
+    </div>
+
+    <p class="text-center text-xs text-gray-400 mt-6">
+        <a href="login.html" class="hover:underline">Войти в кабинет</a> · <a href="index.html" class="hover:underline">На главную</a>
+    </p>
+</div>
+
+</body>
+</html>

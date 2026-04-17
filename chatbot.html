@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат-бот — OMBUDS.KZ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: { 800: '#0f2440', 900: '#0a1628' }, green: { 500: '#1B8F6A' }, blue: { 500: '#2563A0' } }, fontFamily: { sans: ['DM Sans', 'sans-serif'], heading: ['Plus Jakarta Sans', 'sans-serif'] } } }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 font-sans antialiased" x-data="chatBot()">
+<!-- Full-page chat -->
+<div class="flex flex-col h-screen max-w-2xl mx-auto bg-white shadow-xl">
+    <!-- Header -->
+    <div class="bg-navy-900 text-white px-5 py-4 flex items-center gap-3 flex-shrink-0">
+        <a href="index.html" class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-gradient-to-br from-green-500 to-blue-500 flex items-center justify-center font-heading font-800 text-sm">O</div></a>
+        <div class="flex-1">
+            <div class="font-heading font-700 text-sm">OMBUDS<span class="text-green-400">.</span>KZ — Чат-бот</div>
+            <div class="text-xs text-green-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-400 inline-block"></span>Онлайн</div>
+        </div>
+        <a href="index.html" class="text-gray-300 hover:text-white transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </a>
+    </div>
+
+    <!-- Messages -->
+    <div class="flex-1 overflow-y-auto p-4 space-y-4" id="chatMessages">
+        <template x-for="(msg, i) in messages" :key="i">
+            <div :class="msg.from === 'bot' ? 'flex items-start gap-3' : 'flex items-start gap-3 flex-row-reverse'">
+                <div x-show="msg.from === 'bot'" class="w-8 h-8 rounded-full bg-gradient-to-br from-green-500 to-blue-500 flex items-center justify-center flex-shrink-0"><span class="text-white text-xs font-700">🤖</span></div>
+                <div x-show="msg.from === 'user'" class="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center flex-shrink-0"><span class="text-gray-600 text-xs font-700">👤</span></div>
+                <div :class="msg.from === 'bot' ? 'bg-gray-100 rounded-xl rounded-tl-sm px-4 py-3 max-w-[80%]' : 'bg-blue-500 text-white rounded-xl rounded-tr-sm px-4 py-3 max-w-[80%]'">
+                    <p class="text-sm leading-relaxed" x-html="msg.text"></p>
+                    <div x-show="msg.options" class="mt-2 space-y-1.5">
+                        <template x-for="(opt, oi) in msg.options || []" :key="oi">
+                            <button @click="selectOption(opt)" class="block w-full text-left text-sm px-3 py-2 rounded-lg border border-green-300 bg-white text-green-700 hover:bg-green-50 transition font-500" x-text="opt"></button>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Typing indicator -->
+        <div x-show="typing" class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-green-500 to-blue-500 flex items-center justify-center flex-shrink-0"><span class="text-white text-xs font-700">🤖</span></div>
+            <div class="bg-gray-100 rounded-xl rounded-tl-sm px-4 py-3">
+                <div class="flex gap-1"><span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay:0ms"></span><span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay:150ms"></span><span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay:300ms"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Input -->
+    <div class="border-t border-gray-200 p-4 flex gap-3 flex-shrink-0 bg-white">
+        <input type="text" x-model="userInput" @keydown.enter="sendMessage()" class="flex-1 border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-green-500 transition" placeholder="Введите сообщение...">
+        <button @click="sendMessage()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2.5 rounded-lg transition flex items-center gap-1 text-sm font-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+        </button>
+    </div>
+</div>
+
+<script>
+function chatBot() {
+    return {
+        userInput: '',
+        typing: false,
+        step: 0,
+        messages: [
+            {
+                from: 'bot',
+                text: 'Здравствуйте! Я — виртуальный помощник платформы <b>OMBUDS.KZ</b>. Я помогу вам с информацией о правах человека и подаче обращений.',
+                options: null
+            },
+            {
+                from: 'bot',
+                text: 'Чем могу помочь?',
+                options: [
+                    'Подать обращение',
+                    'Проверить статус обращения',
+                    'Узнать о своих правах',
+                    'Записаться на приём',
+                    'Связаться с оператором'
+                ]
+            }
+        ],
+        selectOption(opt) {
+            this.addUserMessage(opt);
+
+            if (opt === 'Подать обращение') {
+                this.botReply('Для подачи обращения я перенаправлю вас в личный кабинет. Вам нужно будет авторизоваться через eGov или ЭЦП.', []);
+                setTimeout(() => {
+                    this.botReply('Перейти к подаче обращения?', ['Да, перейти к подаче', 'Назад в меню']);
+                }, 1000);
+            } else if (opt === 'Да, перейти к подаче') {
+                this.botReply('Перенаправляю в форму подачи обращения...', []);
+                setTimeout(() => { window.location.href = 'citizen-new-appeal.html'; }, 1500);
+            } else if (opt === 'Проверить статус обращения') {
+                this.botReply('Введите номер вашего обращения (например, OMBUDS-ALA-2026-001542):', []);
+                this.step = 1;
+            } else if (opt === 'Узнать о своих правах') {
+                this.botReply('Выберите категорию:', ['Трудовые права', 'Социальная защита', 'Жилищные права', 'Права осуждённых', 'Назад в меню']);
+            } else if (opt === 'Трудовые права') {
+                this.botReply('📋 <b>Трудовые права</b><br><br>Согласно Трудовому кодексу РК:<br>• <b>Ст. 52</b> — основания расторжения трудового договора по инициативе работодателя<br>• <b>Ст. 53</b> — ограничения на увольнение отдельных категорий работников<br>• <b>Ст. 131</b> — право на компенсацию при незаконном увольнении<br><br>Если ваши трудовые права нарушены, вы можете подать обращение в Национальный центр по правам человека.', ['Подать обращение', 'Назад в меню']);
+            } else if (opt === 'Социальная защита') {
+                this.botReply('🛡️ <b>Социальная защита</b><br><br>Ваши права:<br>• Право на пенсионное обеспечение<br>• Право на социальные пособия по инвалидности<br>• Право на адресную социальную помощь<br>• Право на бесплатную медицинскую помощь в рамках ГОБМП<br><br>Обращения по вопросам соцзащиты рассматриваются в приоритетном порядке.', ['Подать обращение', 'Назад в меню']);
+            } else if (opt === 'Жилищные права') {
+                this.botReply('🏠 <b>Жилищные права</b><br><br>Защита жилищных прав:<br>• Право на жилище (ст. 25 Конституции РК)<br>• Защита от незаконного выселения<br>• Право на получение жилья из государственного фонда<br>• Программа «Нұрлы жер»', ['Подать обращение', 'Назад в меню']);
+            } else if (opt === 'Права осуждённых') {
+                this.botReply('⚖️ <b>Права осуждённых</b><br><br>Согласно УИК РК:<br>• Право на гуманное обращение<br>• Право на медицинскую помощь<br>• Право на переписку и свидания<br>• Право на обращение в суд и к Уполномоченному<br><br>Национальный превентивный механизм осуществляет мониторинг мест лишения свободы.', ['Подать обращение', 'Назад в меню']);
+            } else if (opt === 'Записаться на приём') {
+                this.botReply('Для записи на личный приём к представителю Уполномоченного вам потребуется авторизация.', []);
+                setTimeout(() => {
+                    this.botReply('Перейти к записи на приём?', ['Да, записаться', 'Назад в меню']);
+                }, 800);
+            } else if (opt === 'Да, записаться') {
+                this.botReply('Перенаправляю на страницу записи...', []);
+                setTimeout(() => { window.location.href = 'citizen-appointment.html'; }, 1500);
+            } else if (opt === 'Связаться с оператором') {
+                this.botReply('👩‍💼 Операторы доступны в рабочее время: <b>Пн-Пт, 9:00–18:00</b>.<br><br>📞 Горячая линия: <b>1450</b> (бесплатно по РК)<br>📧 Email: <b>info@ombudsman.kz</b><br><br>Также вы можете подать обращение через платформу в любое время.', ['Подать обращение', 'Назад в меню']);
+            } else if (opt === 'Назад в меню') {
+                this.botReply('Чем ещё могу помочь?', ['Подать обращение', 'Проверить статус обращения', 'Узнать о своих правах', 'Записаться на приём', 'Связаться с оператором']);
+            }
+        },
+        sendMessage() {
+            const text = this.userInput.trim();
+            if (!text) return;
+            this.addUserMessage(text);
+            this.userInput = '';
+
+            if (this.step === 1) {
+                // Check appeal status
+                this.step = 0;
+                if (text.toUpperCase().includes('OMBUDS')) {
+                    this.botReply(`✅ Обращение <b>${text.toUpperCase()}</b> найдено!<br><br>📌 Статус: <span class="text-green-600 font-600">На рассмотрении</span><br>📅 Дата подачи: 03.03.2026<br>👤 Ответственный: Ермекова А.С.<br>⏳ Плановый срок: 18.03.2026<br><br>Для подробной информации войдите в личный кабинет.`, ['Подать обращение', 'Назад в меню']);
+                } else {
+                    this.botReply('❌ Обращение с таким номером не найдено. Проверьте номер и попробуйте снова.', ['Проверить статус обращения', 'Назад в меню']);
+                }
+            } else {
+                // Generic fallback
+                this.botReply('Спасибо за сообщение. Для более точного ответа выберите один из вариантов ниже.', ['Подать обращение', 'Проверить статус обращения', 'Узнать о своих правах', 'Записаться на приём', 'Связаться с оператором']);
+            }
+        },
+        addUserMessage(text) {
+            // Remove options from last bot message
+            if (this.messages.length > 0) {
+                const last = this.messages[this.messages.length - 1];
+                if (last.from === 'bot' && last.options) {
+                    last.options = null;
+                }
+            }
+            this.messages.push({ from: 'user', text: text });
+            this.scrollDown();
+        },
+        botReply(text, options) {
+            this.typing = true;
+            this.scrollDown();
+            setTimeout(() => {
+                this.typing = false;
+                this.messages.push({ from: 'bot', text: text, options: options && options.length > 0 ? options : null });
+                this.scrollDown();
+            }, 600 + Math.random() * 400);
+        },
+        scrollDown() {
+            this.$nextTick(() => {
+                const el = document.getElementById('chatMessages');
+                if (el) el.scrollTop = el.scrollHeight;
+            });
+        }
+    }
+}
+</script>
+</body>
+</html>

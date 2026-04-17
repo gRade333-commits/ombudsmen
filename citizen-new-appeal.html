@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подать обращение — OMBUDS.KZ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: { 800: '#0f2440', 900: '#0a1628' }, green: { 500: '#1B8F6A' }, blue: { 500: '#2563A0' } }, fontFamily: { sans: ['DM Sans', 'sans-serif'], heading: ['Plus Jakarta Sans', 'sans-serif'] } } }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+
+<!-- Header -->
+<header class="bg-white border-b border-gray-200 h-16 flex items-center px-6 sticky top-0 z-40">
+    <a href="index.html" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-green-500 to-blue-500 flex items-center justify-center font-heading font-800 text-white text-sm">O</div>
+        <span class="font-heading font-700 text-navy-900 tracking-tight hidden sm:inline">OMBUDS<span class="text-green-500">.</span>KZ</span>
+    </a>
+    <div class="ml-auto flex items-center gap-4">
+        <span class="text-sm text-gray-700 font-500 hidden sm:inline">Касымов Арман Б.</span>
+        <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white text-xs font-700">КА</div>
+        <a href="login.html" class="text-sm text-gray-400 hover:text-red-500 transition">Выйти</a>
+    </div>
+</header>
+
+<div class="flex">
+    <!-- Sidebar -->
+    <aside class="w-60 bg-white border-r border-gray-200 min-h-[calc(100vh-4rem)] p-4 hidden md:block">
+        <nav class="space-y-1">
+            <a href="citizen-appeals.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 rounded-lg text-sm font-500 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Мои обращения
+            </a>
+            <a href="citizen-new-appeal.html" class="flex items-center gap-3 px-3 py-2.5 bg-green-50 text-green-700 rounded-lg text-sm font-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                Подать обращение
+            </a>
+            <a href="citizen-appointment.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 rounded-lg text-sm font-500 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Записаться на приём
+            </a>
+            <a href="citizen-profile.html" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:bg-gray-50 rounded-lg text-sm font-500 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                Профиль
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Content -->
+    <main class="flex-1 p-6 lg:p-8 max-w-3xl" x-data="{ step: 1, showModal: false, files: ['приказ_об_увольнении.pdf'] }">
+        <h1 class="font-heading font-700 text-2xl text-navy-900 mb-6">Подать обращение</h1>
+
+        <!-- Progress -->
+        <div class="flex items-center justify-between mb-8 max-w-lg">
+            <template x-for="s in 5">
+                <div class="flex items-center" :class="s < 5 ? 'flex-1' : ''">
+                    <div :class="s <= step ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-500'" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-700 transition" x-text="s"></div>
+                    <div x-show="s < 5" :class="s < step ? 'bg-green-500' : 'bg-gray-200'" class="flex-1 h-0.5 mx-2 transition"></div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Step 1 -->
+        <div x-show="step===1" class="bg-white rounded-xl border border-gray-200 p-6">
+            <h2 class="font-600 text-navy-900 mb-4">Шаг 1: Тема обращения</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-500 text-gray-700 mb-1.5">Категория</label>
+                    <select class="w-full px-3.5 py-2.5 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-green-500/20 focus:border-green-500 outline-none transition bg-white">
+                        <option value="">Выберите категорию</option>
+                        <option>Гражданские права</option>
+                        <option>Социальные права</option>
+                        <option selected>Трудовые права</option>
+                        <option>Жилищные права</option>
+                        <option>Пенитенциарные права</option>
+                        <option>Права ребёнка</option>
+                        <option>Права инвалидов</option>
+                        <option>Другое</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-500 text-gray-700 mb-1.5">Тема обращения</label>
+                    <input type="text" value="Незаконное увольнение" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-green-500/20 focus:border-green-500 outline-none transition">
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div x-show="step===2" x-cloak class="bg-white rounded-xl border border-gray-200 p-6">
+            <h2 class="font-600 text-navy-900 mb-4">Шаг 2: Описание</h2>
+            <div class="bg-gray-50 border border-gray-200 rounded-lg p-3 mb-4 text-sm text-gray-500">
+                💡 Укажите даты, ФИО должностных лиц, орган-нарушитель
+            </div>
+            <textarea class="w-full px-3.5 py-2.5 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-green-500/20 focus:border-green-500 outline-none transition resize-none h-40" placeholder="Опишите ситуацию подробно">Был уволен с работы в ТОО «Строй Плюс» без объяснения причин. Трудовой договор расторгнут в одностороннем порядке 10 марта 2026 года. Приказ об увольнении вручен без предварительного уведомления.</textarea>
+        </div>
+
+        <!-- Step 3 -->
+        <div x-show="step===3" x-cloak class="bg-white rounded-xl border border-gray-200 p-6">
+            <h2 class="font-600 text-navy-900 mb-4">Шаг 3: Орган-нарушитель</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-500 text-gray-700 mb-1.5">Наименование органа/организации</label>
+                    <input type="text" value='ТОО «Строй Плюс»' class="w-full px-3.5 py-2.5 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-green-500/20 focus:border-green-500 outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-500 text-gray-700 mb-1.5">Адрес <span class="text-gray-400">(необязательно)</span></label>
+                    <input type="text" placeholder="г. Алматы, ул. ..." class="w-full px-3.5 py-2.5 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-green-500/20 focus:border-green-500 outline-none transition">
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div x-show="step===4" x-cloak class="bg-white rounded-xl border border-gray-200 p-6">
+            <h2 class="font-600 text-navy-900 mb-4">Шаг 4: Документы</h2>
+            <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center mb-4 hover:border-green-500 transition cursor-pointer" @click="files.push('трудовой_договор.pdf')">
+                <svg class="w-10 h-10 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                <p class="text-sm text-gray-500">Перетащите файлы сюда или нажмите для выбора</p>
+                <p class="text-xs text-gray-400 mt-1">До 5 файлов, 20 МБ каждый</p>
+            </div>
+            <template x-for="(file, i) in files" :key="i">
+                <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg mb-2">
+                    <svg class="w-6 h-6 text-red-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/></svg>
+                    <span class="text-sm text-gray-700 flex-1" x-text="file"></span>
+                    <button @click="files.splice(i,1)" class="text-gray-400 hover:text-red-500 transition text-lg">×</button>
+                </div>
+            </template>
+        </div>
+
+        <!-- Step 5 -->
+        <div x-show="step===5" x-cloak class="bg-white rounded-xl border border-gray-200 p-6">
+            <h2 class="font-600 text-navy-900 mb-4">Шаг 5: Подтверждение</h2>
+            <div class="space-y-3 text-sm mb-6">
+                <div class="flex justify-between py-2 border-b border-gray-100">
+                    <span class="text-gray-500">Категория</span>
+                    <span class="font-500 text-navy-900">Трудовые права</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-gray-100">
+                    <span class="text-gray-500">Тема</span>
+                    <span class="font-500 text-navy-900">Незаконное увольнение</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-gray-100">
+                    <span class="text-gray-500">Орган-нарушитель</span>
+                    <span class="font-500 text-navy-900">ТОО «Строй Плюс»</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-gray-100">
+                    <span class="text-gray-500">Документов</span>
+                    <span class="font-500 text-navy-900" x-text="files.length"></span>
+                </div>
+            </div>
+            <label class="flex items-start gap-2 text-sm text-gray-600 cursor-pointer mb-4">
+                <input type="checkbox" checked class="w-4 h-4 mt-0.5 rounded border-gray-300 text-green-500 focus:ring-green-500">
+                <span>Подтверждаю достоверность указанных данных</span>
+            </label>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between mt-6">
+            <button x-show="step > 1" @click="step--" class="px-6 py-2.5 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md text-sm font-500 transition">← Назад</button>
+            <div x-show="step <= 1"></div>
+            <button x-show="step < 5" @click="step++" class="px-6 py-2.5 bg-green-500 hover:bg-green-600 text-white rounded-md text-sm font-600 transition">Далее →</button>
+            <button x-show="step === 5" @click="showModal=true" class="px-6 py-2.5 bg-green-500 hover:bg-green-600 text-white rounded-md text-sm font-600 transition">Отправить обращение</button>
+        </div>
+
+        <!-- Modal -->
+        <div x-show="showModal" x-cloak class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" @click.self="showModal=false">
+            <div class="bg-white rounded-xl p-8 max-w-sm w-full text-center shadow-xl">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h3 class="font-heading font-700 text-xl text-navy-900 mb-2">Обращение принято!</h3>
+                <p class="text-sm text-gray-500 mb-1">Ваш талон:</p>
+                <p class="font-heading font-700 text-lg text-green-600 mb-4">OMBUDS-ALA-2026-001543</p>
+                <p class="text-xs text-gray-400 mb-6">Срок рассмотрения: 15 дней</p>
+                <a href="citizen-appeals.html" class="block w-full bg-green-500 hover:bg-green-600 text-white py-2.5 rounded-md text-sm font-600 transition text-center">OK</a>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>
